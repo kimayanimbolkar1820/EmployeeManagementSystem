@@ -42,10 +42,14 @@ router.post("/adminlogin", async (req, res) => {
         }
 
         const token = jwt.sign(
-            { role: "admin", email: admin.admin_email },
-            process.env.JWT_ADMIN_SECRET,
-            { expiresIn: "7d" }
-        );
+    {
+        role: "admin",
+        admin_id: admin.admin_id,
+        email: admin.admin_email
+    },
+    process.env.JWT_ADMIN_SECRET,
+    { expiresIn: "7d" }
+);
 
         res.cookie("token", token, {
             httpOnly: true,

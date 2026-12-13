@@ -46,7 +46,8 @@ router.post("/employeelogin", async (req, res) => {
                 employee_id: employee.employee_id,
                 email: employee.employee_email
             },
-            process.env.JWT_EMPLOYEE_SECRET,
+            process.env.JWT_EMPLOYEE_SECRET
+            ,
             { expiresIn: "7d" }
         );
 
