@@ -9,6 +9,7 @@ import leaveRouter from "./Routes/LeaveRoute.js";
 
 import { adminRouter } from "./Routes/AdminRoute.js";
 import { EmployeeRouter } from "./Routes/EmployeeRoute.js";
+import AttendanceRouter  from "./Routes/AttendanceRoute.js";
 import pool from "./utils/db.js";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -53,6 +54,7 @@ app.get("/test-db", async (req, res) => {
 app.use("/auth", adminRouter);
 app.use("/employee", EmployeeRouter);
 app.use("/leave", leaveRouter);
+app.use("/attendance", AttendanceRouter);
 
 const PORT = process.env.PORT || 5000;
 
